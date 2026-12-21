@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enquire — Scottish Self Defence Academy</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="index.html" class="brand" aria-label="Scottish Self Defence Academy home"><img src="images/logo-red.png" alt="" width="45" height="52"><span class="brand-name">SCOTTISH SELF DEFENCE <em>ACADEMY</em></span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">About</a></li>
+      <li><a href="enquire.html" aria-current="page">Enquire</a></li>
+      <li><a href="reviews.html">Reviews &amp; Gallery</a></li>
+    </ul>
+  </div>
+</nav>
+<div class="cut"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">First class is free to try</p>
+    <h1>Come train with us.</h1>
+    <p class="lede">
+      Tell us a bit about yourself and we'll get back to you with the
+      next available session.
+    </p>
+  </div>
+</header>
+
+<section class="block">
+  <div class="wrap">
+    <!--
+      Placeholder form. No backend wired up yet — plan is to use
+      Formspree, EmailJS, or an n8n webhook for the action endpoint.
+    -->
+    <form class="enquiry" action="#" method="POST">
+
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone">
+      </div>
+
+      <fieldset class="field" style="border:none; padding:0; margin:0;">
+        <legend style="font-family:var(--font-mono); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--stone); margin-bottom:8px; padding:0;">
+          Which class(es) are you interested in?
+        </legend>
+        <div class="field checkbox">
+          <input type="checkbox" id="class-mon" name="class-interest" value="Monday – Kirkintilloch">
+          <label for="class-mon">Monday, 8–9pm — Kirkintilloch Leisure Centre</label>
+        </div>
+        <div class="field checkbox">
+          <input type="checkbox" id="class-wed" name="class-interest" value="Wednesday – Cumbernauld">
+          <label for="class-wed">Wednesday, 7–9pm — Broadwood Leisure Centre, Cumbernauld</label>
+        </div>
+        <div class="field checkbox">
+          <input type="checkbox" id="class-fri" name="class-interest" value="Friday – Cumbernauld">
+          <label for="class-fri">Friday, 7–9pm — Broadwood Leisure Centre, Cumbernauld</label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Anything you'd like us to know before your first class?"></textarea>
+      </div>
+
+      <div class="field checkbox">
+        <input type="checkbox" id="consent" name="consent" required>
+        <label for="consent">
+          I agree to be contacted by Scottish Self Defence Academy about my enquiry. Your details will only be used for this purpose, only seen by our instructors, and you can ask us to delete them at any time by emailing us.
+        </label>
+      </div>
+
+      <button type="submit" class="btn">Send enquiry</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; Scottish Self Defence Academy.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,405 @@
+/* ============================================================
+   SCOTTISH SELF DEFENCE ACADEMY — shared stylesheet
+   Token system:
+   Colour   — ink (bg), chalk (text), red (primary accent),
+              olive (secondary accent), stone (muted text)
+   Type     — Oswald (display, condensed/tactical), Inter (body),
+              IBM Plex Mono (utility: times, labels, numbers)
+   Signature — the "cut" diagonal stripe, used as a divider and
+              nav underline. A strike mark, not decoration.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
+
+:root {
+  --ink: #161513;
+  --ink-raised: #1E1C19;
+  --chalk: #EDE7DD;
+  --red: #B3241C;
+  --olive: #5C6650;
+  --stone: #8C8479;
+  --stone-dim: #5A554D;
+
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --max-width: 1080px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--chalk);
+  font-family: var(--font-body);
+  line-height: 1.55;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--chalk); }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- signature: the cut ---------- */
+.cut {
+  height: 3px;
+  background: var(--red);
+  clip-path: polygon(0 0, 96% 0, 100% 100%, 4% 100%);
+  margin: 0;
+}
+
+/* ---------- nav ---------- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--ink);
+  border-bottom: 1px solid var(--stone-dim);
+}
+
+.site-nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  color: var(--chalk);
+}
+
+.brand img { width: auto; height: 48px; margin-right: 12px; }
+.brand em { font-style: normal; color: var(--red); }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 48px;
+}
+.hero-badge { width: 280px; height: auto; justify-self: end; }
+
+.hero p.where {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--chalk);
+  margin: 20px 0 24px;
+}
+
+.card-grid.instructors {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 340px));
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--stone);
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  color: var(--chalk);
+}
+
+.nav-links a[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--red);
+  clip-path: polygon(0 0, 90% 0, 100% 100%, 10% 100%);
+}
+
+/* ---------- hero ---------- */
+.hero {
+  padding: 96px 0 64px;
+  border-bottom: 1px solid var(--stone-dim);
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.02;
+  margin-top: 12px;
+}
+
+.hero p.lede {
+  font-size: 1.1rem;
+  color: var(--stone);
+  max-width: 46ch;
+  margin-top: 20px;
+}
+
+/* ---------- sections ---------- */
+section.block {
+  padding: 64px 0;
+  border-bottom: 1px solid var(--stone-dim);
+}
+
+section.block:last-of-type { border-bottom: none; }
+
+.section-head {
+  margin-bottom: 32px;
+}
+
+.section-head h2 {
+  font-size: 1.8rem;
+  margin-top: 8px;
+}
+
+/* ---------- placeholder flags ---------- */
+.placeholder {
+  outline: 1px dashed var(--stone-dim);
+  outline-offset: 4px;
+  position: relative;
+}
+
+.placeholder::before {
+  content: attr(data-placeholder);
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--olive);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+/* ---------- schedule table ---------- */
+table.schedule {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+table.schedule th,
+table.schedule td {
+  text-align: left;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--stone-dim);
+}
+
+table.schedule th {
+  color: var(--stone);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- cards ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--ink-raised);
+  border: 1px solid var(--stone-dim);
+  padding: 20px;
+}
+
+.card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: var(--stone);
+  font-size: 0.92rem;
+  margin: 0 0 16px;
+}
+
+.card .thumb {
+  aspect-ratio: 4/3;
+  background: var(--ink);
+  border: 1px dashed var(--stone-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--stone-dim);
+  margin-bottom: 16px;
+}
+
+.card-grid .card .thumb {
+  aspect-ratio: 1/1;
+}
+
+.card a.buy {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--red);
+  text-decoration: none;
+  border-bottom: 1px solid var(--red);
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  background: var(--chalk);
+  padding: 14px 28px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover { background: var(--red); color: var(--chalk); }
+
+.btn.secondary {
+  background: transparent;
+  color: var(--chalk);
+  border: 1px solid var(--stone-dim);
+}
+
+/* ---------- forms ---------- */
+form.enquiry {
+  display: grid;
+  gap: 20px;
+  max-width: 560px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--stone);
+}
+
+.field input,
+.field select,
+.field textarea {
+  background: var(--ink-raised);
+  border: 1px solid var(--stone-dim);
+  color: var(--chalk);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 12px;
+}
+
+.field textarea { resize: vertical; min-height: 120px; }
+
+.field.checkbox {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.field.checkbox label {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.85rem;
+}
+
+/* ---------- footer ---------- */
+footer {
+  padding: 40px 0;
+}
+
+footer p {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--stone-dim);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 720px) {
+  .site-nav .wrap {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    row-gap: 6px;
+  }
+  .brand { font-size: 0.95rem; }
+  .brand img { height: 40px; margin-right: 10px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hero-badge { width: 200px; justify-self: start; }
+}
+
+@media (max-width: 720px) {
+  table.schedule thead { display: none; }
+  table.schedule, table.schedule tbody, table.schedule tr, table.schedule td { display: block; width: 100%; }
+  table.schedule tr { border-bottom: 1px solid var(--stone-dim); padding: 12px 0; }
+  table.schedule td { border-bottom: none; padding: 4px 8px; }
+  table.schedule td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-links { gap: 18px; }
+  .hero { padding: 64px 0 40px; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
