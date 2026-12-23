@@ -40,7 +40,13 @@
       Placeholder form. No backend wired up yet — plan is to use
       Formspree, EmailJS, or an n8n webhook for the action endpoint.
     -->
-    <form class="enquiry" action="#" method="POST">
+    <form class="enquiry" id="enquiry-form" action="https://homepi1.tail899b5f.ts.net:8443/webhook/ssda-enquiry" method="POST">
+
+      <!-- Spam trap: hidden from people, filled in by bots -->
+      <div class="trap" aria-hidden="true">
+        <label for="website">Leave this box empty</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
 
       <div class="field">
         <label for="name">Full name</label>
@@ -83,11 +89,12 @@
       <div class="field checkbox">
         <input type="checkbox" id="consent" name="consent" required>
         <label for="consent">
-          I agree to be contacted by Scottish Self Defence Academy about my enquiry. Your details will only be used for this purpose, only seen by our instructors, and you can ask us to delete them at any time by emailing us.
+          I agree to be contacted by Scottish Self Defence Academy about my enquiry. Your details will only be used for this purpose, only seen by our instructors, and you can ask us to delete them at any time by emailing <a href="mailto:info@scottishselfdefenceacademy.co.uk">info@scottishselfdefenceacademy.co.uk</a>.
         </label>
       </div>
 
       <button type="submit" class="btn">Send enquiry</button>
+      <p class="form-status" id="form-status" role="status"></p>
     </form>
   </div>
 </section>
@@ -97,6 +104,46 @@
     <p>&copy; Scottish Self Defence Academy.</p>
   </div>
 </footer>
+
+<script>
+(function () {
+  var form = document.getElementById('enquiry-form');
+  var status = document.getElementById('form-status');
+  var button = form.querySelector('button[type="submit"]');
+  var failed = "Sorry, your message didn't send. Please email us at " +
+    '<a href="mailto:info@scottishselfdefenceacademy.co.uk">info@scottishselfdefenceacademy.co.uk</a> instead.';
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    status.className = 'form-status';
+    status.textContent = '';
+
+    // Give up after 20 seconds if there's no answer
+    var stop = new AbortController();
+    var timer = setTimeout(function () { stop.abort(); }, 20000);
+
+    fetch(form.action, {
+      method: 'POST',
+      body: new URLSearchParams(new FormData(form)),
+      signal: stop.signal
+    }).then(function (reply) {
+      if (!reply.ok) throw new Error('Not sent');
+      form.reset();
+      status.className = 'form-status ok';
+      status.textContent = "Thanks, your message has been sent. We'll be in touch soon.";
+    }).catch(function () {
+      status.className = 'form-status error';
+      status.innerHTML = failed;
+    }).finally(function () {
+      clearTimeout(timer);
+      button.disabled = false;
+      button.textContent = 'Send enquiry';
+    });
+  });
+})();
+</script>
 
 </body>
 </html>

@@ -403,3 +403,11 @@ footer p {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Enquiry form: spam trap and sent/failed message */
+.trap { position: absolute; left: -9999px; }
+.enquiry label a, .form-status a { color: var(--chalk); overflow-wrap: anywhere; }
+.form-status { margin-top: 16px; }
+.form-status.ok, .form-status.error { padding: 14px 16px; border-left: 4px solid var(--olive); background: rgba(237, 231, 221, 0.06); }
+.form-status.error { border-left-color: var(--red); }
+.btn:disabled { opacity: 0.6; cursor: wait; }
