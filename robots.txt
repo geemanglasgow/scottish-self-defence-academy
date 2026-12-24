@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://scottishselfdefenceacademy.co.uk/sitemap.xml

@@ -411,3 +411,7 @@ footer p {
 .form-status.ok, .form-status.error { padding: 14px 16px; border-left: 4px solid var(--olive); background: rgba(237, 231, 221, 0.06); }
 .form-status.error { border-left-color: var(--red); }
 .btn:disabled { opacity: 0.6; cursor: wait; }
+
+/* Class pages and area links */
+.after-table { margin-top: 24px; max-width: 65ch; }
+.foot-links a { color: var(--stone); display: inline-block; padding: 8px 0; margin-right: 24px; }
